@@ -14,11 +14,9 @@ import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.item.CuboidItemModelWrapper;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.ModelRenderProperties;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.SimpleModelWrapper;
 import net.minecraft.client.resources.model.geometry.QuadCollection;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
@@ -47,7 +45,7 @@ public final class AlloyModels {
 
     @SubscribeEvent
     static void registerBases(ModelEvent.RegisterStandalone event) {
-        for (var entry : MoreCopperBlock.BLOCKS.getEntries()) {
+        for (var entry : MoreCopperBlock.ALLOYS) {
             var item = (AlloyCopperBlockItem) entry.get().asItem();
             event.register(KEYS.get(item.format()), new SimpleUnbakedStandaloneModel<>(entry.getId().withPrefix("block/"),
                     (model, baker, name) -> {
@@ -58,22 +56,7 @@ public final class AlloyModels {
         }
     }
 
-    private static TextureAtlasSprite[] palette(ModelEvent.ModifyBakingResult event, AlloyName shape) {
-        String texture = switch (shape) {
-            case BLOCK -> "alloy_copper";
-            case CHISELED -> "chiseled_alloy_copper";
-            default -> "cut_alloy_copper";
-        };
-        String[] prefixes = {"", "exposed_", "weathered_", "oxidized_"};
-        var atlas = event.getBlockAtlasPreparations();
-        var sprites = new TextureAtlasSprite[4];
-        for (int i = 0; i < sprites.length; i++) {
-            String path = "block/" + prefixes[i] + texture + (i == 0 && shape == AlloyName.BLOCK ? "_block" : "");
-            var id = Identifier.fromNamespaceAndPath(MoreCopperBlock.MODID, path);
-            sprites[i] = atlas.regions().getOrDefault(id, atlas.missing());
-        }
-        return sprites;
-    }
+    private static final Surface FRESH = new Surface(null, null);
 
     @SubscribeEvent
     static void bake(ModelEvent.ModifyBakingResult event) {
@@ -81,41 +64,38 @@ public final class AlloyModels {
         // Resource reloads replace these caches together with the atlas and its UV coordinates.
         ConcurrentMap<PartKey, BlockStateModelPart> parts = CacheBuilder.newBuilder().maximumSize(128)
                 .<PartKey, BlockStateModelPart>build().asMap();
-        for (var entry : MoreCopperBlock.BLOCKS.getEntries()) {
+        for (var entry : MoreCopperBlock.ALLOYS) {
             var block = entry.get();
             var shape = ((AlloyCopperBlockItem) block.asItem()).format();
-            var sprites = palette(event, shape);
             for (var state : block.getStateDefinition().getPossibleStates()) {
-                var mosaic = new CopperMosaic(shape, sprites, state);
-                models.blockStateModels().computeIfPresent(state, (key, original) -> new WorldModel(original, mosaic, parts));
+                models.blockStateModels().computeIfPresent(state, (key, original) -> new WorldModel(original, parts));
             }
             ItemBase base = models.standaloneModels().get(KEYS.get(shape));
             if (base != null) {
-                var mosaic = new CopperMosaic(shape, sprites, block.defaultBlockState());
-                models.itemStackModels().computeIfPresent(entry.getId(), (id, original) -> itemModel(original, base, shape, mosaic));
+                models.itemStackModels().computeIfPresent(entry.getId(), (id, original) -> itemModel(base, shape, block.defaultBlockState()));
             }
         }
     }
 
-    private static ItemModel itemModel(ItemModel original, ItemBase base, AlloyName shape, CopperMosaic mosaic) {
+    private static ItemModel itemModel(ItemBase base, AlloyName shape, BlockState state) {
         ConcurrentMap<AlloyComposition, ItemModel> items = CacheBuilder.newBuilder().maximumSize(24)
                 .<AlloyComposition, ItemModel>build().asMap();
+        var fresh = new CuboidItemModelWrapper(List.of(), CopperTint.bake(base.quads(), FRESH, state),
+                base.properties(), new Matrix4f());
         return (output, stack, resolver, context, level, owner, seed) -> {
             var composition = shape.composition(stack);
-            ItemModel model = composition == null ? original : items.computeIfAbsent(composition,
-                    data -> new CuboidItemModelWrapper(List.of(), mosaic.bake(base.quads(), new Surface(data)),
+            ItemModel model = composition == null ? fresh : items.computeIfAbsent(composition,
+                    data -> new CuboidItemModelWrapper(List.of(), CopperTint.bake(base.quads(), new Surface(data), state),
                             base.properties(), new Matrix4f()));
             model.update(output, stack, resolver, context, level, owner, seed);
         };
     }
 
     private static final class WorldModel extends DelegateBlockStateModel {
-        private final CopperMosaic mosaic;
         private final ConcurrentMap<PartKey, BlockStateModelPart> parts;
 
-        WorldModel(BlockStateModel original, CopperMosaic mosaic, ConcurrentMap<PartKey, BlockStateModelPart> parts) {
+        WorldModel(BlockStateModel original, ConcurrentMap<PartKey, BlockStateModelPart> parts) {
             super(original);
-            this.mosaic = mosaic;
             this.parts = parts;
         }
 
@@ -124,13 +104,13 @@ public final class AlloyModels {
                                  List<BlockStateModelPart> output) {
             int first = output.size();
             delegate.collectParts(level, pos, state, random, output);
-            Surface surface = level.getModelData(pos).get(AlloyBlockEntity.SURFACE);
-            if (surface == null) return;
+            var data = level.getModelData(pos).get(AlloyBlockEntity.SURFACE);
+            Surface surface = data == null ? FRESH : data;
             for (int i = first; i < output.size(); i++) {
                 if (output.get(i) instanceof SimpleModelWrapper source) {
                     var key = new PartKey(source, surface, state);
                     output.set(i, parts.computeIfAbsent(key, k -> new SimpleModelWrapper(
-                            mosaic.bake(source.quads(), surface), source.useAmbientOcclusion(), source.particleMaterial())));
+                            CopperTint.bake(source.quads(), surface, state), source.useAmbientOcclusion(), source.particleMaterial())));
                 }
             }
         }

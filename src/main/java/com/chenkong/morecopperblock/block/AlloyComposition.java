@@ -29,6 +29,14 @@ public final class AlloyComposition {
         this.hash = 31 * size + Arrays.hashCode(data);
     }
 
+    /** Import whole bytes in the same MSB-first order as disk and network data. */
+    public static AlloyComposition fromPacked(byte[] bytes) {
+        if (bytes.length == 0 || bytes.length > 81 || bytes.length % 3 != 0) {
+            throw new IllegalArgumentException("Expected complete groups of eight copper slots");
+        }
+        return new AlloyComposition(bytes.length / 3 * 8, bytes.clone());
+    }
+
     private static int byteCount(int size) {
         if (size < 1 || size > 216) throw new IllegalArgumentException("Invalid slot count: " + size);
         return (size * 3 + 7) / 8;

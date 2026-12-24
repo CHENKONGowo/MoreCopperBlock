@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["CAC", "G G"],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "A": "minecraft:amethyst_shard",
+    "G": "minecraft:glass_pane"
+  },
+  "result": { "id": "morecopperblock:holographic_glasses" }
+}

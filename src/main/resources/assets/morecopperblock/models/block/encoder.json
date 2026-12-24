@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "morecopperblock:block/encoder_top",
+    "side": "morecopperblock:block/encoder_side",
+    "bottom": "morecopperblock:block/encoder_bottom"
+  }
+}

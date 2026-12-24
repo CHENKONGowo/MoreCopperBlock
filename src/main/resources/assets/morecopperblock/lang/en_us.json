@@ -1,5 +1,13 @@
 {
   "itemGroup.morecopperblock": "More Copper Block",
+  "block.morecopperblock.encoder": "Encoder",
+  "container.morecopperblock.encoder.hint": "Enter text…",
+  "container.morecopperblock.encoder.bytes": "%s / %s bytes",
+  "container.morecopperblock.encoder.insert": "Insert a chiseled alloy copper block",
+  "container.morecopperblock.encoder.empty": "Enter text to encode",
+  "container.morecopperblock.encoder.ready": "Take the encoded block below",
+  "container.morecopperblock.encoder.overflow": "Text exceeds the output limit",
+  "item.morecopperblock.holographic_glasses": "Holographic Glasses",
 
   "item.morecopperblock.exposed_copper_ingot": "Exposed Copper Ingot",
   "item.morecopperblock.weathered_copper_ingot": "Weathered Copper Ingot",

@@ -1,5 +1,13 @@
 {
     "itemGroup.morecopperblock": "Plures Cubi Cuprei",
+    "block.morecopperblock.encoder": "Codificator",
+    "container.morecopperblock.encoder.hint": "Scribe…",
+    "container.morecopperblock.encoder.bytes": "%s / %s octeti",
+    "container.morecopperblock.encoder.insert": "Insere cubum cupri mixti caelatum",
+    "container.morecopperblock.encoder.empty": "Scribe textum",
+    "container.morecopperblock.encoder.ready": "Sume cubum codificatum",
+    "container.morecopperblock.encoder.overflow": "Textus nimis longus est",
+    "item.morecopperblock.holographic_glasses": "Perspicilla holographica",
 
     "item.morecopperblock.exposed_copper_ingot": "Later cupreus obvius",
     "item.morecopperblock.weathered_copper_ingot": "Later cupreus attritus",

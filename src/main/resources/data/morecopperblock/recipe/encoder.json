@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": ["CAC", "RBR", "CCC"],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "A": "minecraft:amethyst_shard",
+    "R": "minecraft:redstone",
+    "B": "minecraft:chiseled_copper"
+  },
+  "result": { "id": "morecopperblock:encoder" }
+}

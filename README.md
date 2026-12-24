@@ -1,8 +1,12 @@
-# MoreCopperBlock 1.1.0
+# MoreCopperBlock 2.1.1
 
 适用于 Minecraft 26.4.1，使用 NeoForge 26.4.1.5-beta 和 Java 25 构建。
 
-把不同氧化程度的铜锭摆进合成台，合金铜块就会显示对应的九宫格图案。切制铜块、楼梯、台阶和雕纹铜块也会保留原料的颜色与排列。
+五种合金方块按铜锭的平均氧化程度着色。戴上全息眼镜，雕纹合金铜块朝向你的那一面会显示 CopperCode，记录全部 216 枚铜锭的顺序、氧化程度和涂蜡状态。
+
+用编码器可以把中英文、换行和表情写入雕纹合金铜块。戴上全息眼镜，用离线识别页拍屏，即可读回文本。每块最多存 78 字节 UTF-8 文本。
+
+[合成与扫码指南](CopperCode.md) · [离线识别页](tools/coppercode.html)（保存 HTML 文件后用浏览器打开）
 
 [下载模组](https://github.com/CHENKONGowo/MoreCopperBlock/releases/latest) · [更新日志与升级说明](CHANGELOG.md)
 

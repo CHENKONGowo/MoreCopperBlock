@@ -1,5 +1,7 @@
 package com.chenkong.morecopperblock;
 
+import java.util.List;
+
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -8,6 +10,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -16,6 +20,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
@@ -36,6 +41,9 @@ import com.chenkong.morecopperblock.block.AlloyBlock;
 import com.chenkong.morecopperblock.block.AlloyBlockEntity;
 import com.chenkong.morecopperblock.block.AlloyCopperBlockItem;
 import com.chenkong.morecopperblock.block.AlloyName;
+import com.chenkong.morecopperblock.encoder.EncoderBlock;
+import com.chenkong.morecopperblock.encoder.EncoderMenu;
+import com.chenkong.morecopperblock.encoder.EncoderTextPayload;
 import com.chenkong.morecopperblock.recipe.ModRecipeSerializers;
 
 @Mod(MoreCopperBlock.MODID)
@@ -48,7 +56,8 @@ public class MoreCopperBlock {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
 
     private static BlockBehaviour.Properties copper(BlockBehaviour.Properties props) {
-        return props.mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 6.0F).requiresCorrectToolForDrops();
+        return props.mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 6.0F)
+                .sound(BlockSoundSets.COPPER).requiresCorrectToolForDrops();
     }
 
     public static final DeferredBlock<Block> ALLOY_COPPER_BLOCK =
@@ -63,13 +72,22 @@ public class MoreCopperBlock {
     public static final DeferredBlock<Block> CHISELED_ALLOY_COPPER_BLOCK =
             BLOCKS.registerBlock("chiseled_alloy_copper_block", AlloyBlock.Solid::new, MoreCopperBlock::copper);
 
+    public static final List<DeferredBlock<? extends Block>> ALLOYS = List.of(ALLOY_COPPER_BLOCK,
+            CUT_ALLOY_COPPER_BLOCK, CUT_ALLOY_COPPER_STAIRS, CUT_ALLOY_COPPER_SLAB, CHISELED_ALLOY_COPPER_BLOCK);
+
+    public static final DeferredBlock<EncoderBlock> ENCODER =
+            BLOCKS.registerBlock("encoder", EncoderBlock::new, MoreCopperBlock::copper);
+
+    private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, MODID);
+    public static final DeferredHolder<MenuType<?>, MenuType<EncoderMenu>> ENCODER_MENU =
+            MENUS.register("encoder", () -> new MenuType<>(EncoderMenu::new, FeatureFlags.VANILLA_SET));
+
     private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AlloyBlockEntity>> ALLOY_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("alloy_copper", () -> new BlockEntityType<>(AlloyBlockEntity::new,
-                    BLOCKS.getEntries().stream().map(entry -> entry.get())
-                            .filter(AlloyBlock.class::isInstance).toArray(Block[]::new)));
+                    ALLOYS.stream().map(entry -> entry.get()).toArray(Block[]::new)));
 
     // ---- Items ----
 
@@ -108,6 +126,8 @@ public class MoreCopperBlock {
     public static final DeferredItem<BlockItem> CHISELED_ALLOY_COPPER_BLOCK_ITEM =
             registerAlloyItem(CHISELED_ALLOY_COPPER_BLOCK, AlloyName.CHISELED);
 
+    public static final DeferredItem<BlockItem> ENCODER_ITEM = ITEMS.registerSimpleBlockItem(ENCODER);
+
     // ---- Creative Tab ----
 
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
@@ -131,6 +151,8 @@ public class MoreCopperBlock {
                         output.accept(CUT_ALLOY_COPPER_STAIRS_ITEM.get());
                         output.accept(CUT_ALLOY_COPPER_SLAB_ITEM.get());
                         output.accept(CHISELED_ALLOY_COPPER_BLOCK_ITEM.get());
+                        output.accept(ModItems.HOLOGRAPHIC_GLASSES.get());
+                        output.accept(ENCODER_ITEM.get());
                     }).build());
 
     // ---- Init ----
@@ -140,6 +162,8 @@ public class MoreCopperBlock {
 
         BLOCKS.register(modEventBus);
         BLOCK_ENTITIES.register(modEventBus);
+        MENUS.register(modEventBus);
+        modEventBus.addListener(EncoderTextPayload::register);
         ITEMS.register(modEventBus);
         AlloyCopperBlockItem.DATA_COMPONENTS.register(modEventBus);
         ModItems.register(ITEMS);

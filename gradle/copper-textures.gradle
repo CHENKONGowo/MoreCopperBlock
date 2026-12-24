@@ -1,0 +1,49 @@
+import java.awt.image.BufferedImage
+import javax.imageio.ImageIO
+import org.gradle.api.tasks.*
+import org.gradle.api.file.DirectoryProperty
+
+// Only the three neutral relief maps are shipped. Keep the original artwork as build inputs.
+@CacheableTask
+abstract class CopperTextures extends DefaultTask {
+    @InputDirectory @PathSensitive(PathSensitivity.RELATIVE)
+    abstract DirectoryProperty getArtwork()
+    @OutputDirectory
+    abstract DirectoryProperty getDestination()
+
+    @TaskAction
+    void generate() {
+        def out = destination.dir('assets/morecopperblock/textures').get().asFile
+        new File(out, 'block').mkdirs()
+        ['alloy_copper', 'cut_alloy_copper', 'chiseled_alloy_copper'].each { base ->
+            def name = base == 'alloy_copper' ? base + '_block' : base
+            def sources = [name, 'exposed_' + base, 'weathered_' + base, 'oxidized_' + base].collect {
+                ImageIO.read(artwork.file(it + '.png').get().asFile)
+            }
+            int w = sources[0].width, h = sources[0].height
+            def map = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB)
+            for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
+                int total = 0
+                for (def src : sources) {
+                    int c = src.getRGB(x, y)
+                    total += 299 * ((c >> 16) & 255) + 587 * ((c >> 8) & 255) + 114 * (c & 255)
+                }
+                // Preserve the fresh copper relief and add the patina's fine grain.
+                int rgb = sources[0].getRGB(x, y)
+                int luma = 299 * ((rgb >> 16) & 255) + 587 * ((rgb >> 8) & 255) + 114 * (rgb & 255)
+                int gray = Math.clamp(Math.round((total + 4 * luma) / 5000.0d), 0, 255)
+                map.setRGB(x, y, gray * 0x010101)
+            }
+            ImageIO.write(map, 'png', new File(out, 'block/' + name + '.png'))
+        }
+        def white = new BufferedImage(1, 1, BufferedImage.TYPE_INT_RGB)
+        white.setRGB(0, 0, 0xffffff)
+        ImageIO.write(white, 'png', new File(out, 'copper_code.png'))
+    }
+}
+
+def copperTextures = tasks.register('generateCopperTextures', CopperTextures) {
+    artwork.set(layout.projectDirectory.dir('src/artwork/copper'))
+    destination.set(layout.buildDirectory.dir('generated/copperTextures'))
+}
+sourceSets.main.resources.srcDir(copperTextures)

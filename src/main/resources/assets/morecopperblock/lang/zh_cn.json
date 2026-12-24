@@ -1,5 +1,13 @@
 {
   "itemGroup.morecopperblock": "更多铜方块",
+  "block.morecopperblock.encoder": "编码器",
+  "container.morecopperblock.encoder.hint": "输入文本…",
+  "container.morecopperblock.encoder.bytes": "%s / %s 字节",
+  "container.morecopperblock.encoder.insert": "放入雕纹合金铜块",
+  "container.morecopperblock.encoder.empty": "请输入要写入的文本",
+  "container.morecopperblock.encoder.ready": "取出下方的铜块完成编码",
+  "container.morecopperblock.encoder.overflow": "输出字数超出上限",
+  "item.morecopperblock.holographic_glasses": "全息眼镜",
 
   "item.morecopperblock.exposed_copper_ingot": "斑驳的铜锭",
   "item.morecopperblock.weathered_copper_ingot": "锈蚀的铜锭",
