@@ -8,31 +8,11 @@
   "item.morecopperblock.waxed_exposed_copper_ingot": "涂蜡的斑驳铜锭",
   "item.morecopperblock.waxed_weathered_copper_ingot": "涂蜡的锈蚀铜锭",
   "item.morecopperblock.waxed_oxidized_copper_ingot": "涂蜡的氧化铜锭",
-
   "block.morecopperblock.alloy_copper_block": "合金铜块",
-  "block.morecopperblock.exposed_alloy_copper_block": "斑驳的合金铜块",
-  "block.morecopperblock.weathered_alloy_copper_block": "锈蚀的合金铜块",
-  "block.morecopperblock.oxidized_alloy_copper_block": "氧化的合金铜块",
-
   "block.morecopperblock.cut_alloy_copper_block": "切制合金铜块",
-  "block.morecopperblock.exposed_cut_alloy_copper_block": "斑驳的切制合金铜块",
-  "block.morecopperblock.weathered_cut_alloy_copper_block": "锈蚀的切制合金铜块",
-  "block.morecopperblock.oxidized_cut_alloy_copper_block": "氧化的切制合金铜块",
-
   "block.morecopperblock.cut_alloy_copper_stairs": "切制合金铜楼梯",
-  "block.morecopperblock.exposed_cut_alloy_copper_stairs": "斑驳的切制合金铜楼梯",
-  "block.morecopperblock.weathered_cut_alloy_copper_stairs": "锈蚀的切制合金铜楼梯",
-  "block.morecopperblock.oxidized_cut_alloy_copper_stairs": "氧化的切制合金铜楼梯",
-
   "block.morecopperblock.cut_alloy_copper_slab": "切制合金铜台阶",
-  "block.morecopperblock.exposed_cut_alloy_copper_slab": "斑驳的切制合金铜台阶",
-  "block.morecopperblock.weathered_cut_alloy_copper_slab": "锈蚀的切制合金铜台阶",
-  "block.morecopperblock.oxidized_cut_alloy_copper_slab": "氧化的切制合金铜台阶",
-
   "block.morecopperblock.chiseled_alloy_copper_block": "雕纹合金铜块",
-  "block.morecopperblock.exposed_chiseled_alloy_copper_block": "斑驳的雕纹合金铜块",
-  "block.morecopperblock.weathered_chiseled_alloy_copper_block": "锈蚀的雕纹合金铜块",
-  "block.morecopperblock.oxidized_chiseled_alloy_copper_block": "氧化的雕纹合金铜块",
 
   "alloy.morecopperblock.type.copper": "铜",
   "alloy.morecopperblock.type.exposed": "斑驳",

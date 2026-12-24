@@ -1,4 +1,10 @@
-适配Minecraft26.2 neoforge
+# MoreCopperBlock 1.1.0
+
+适用于 Minecraft 26.4.1，使用 NeoForge 26.4.1.5-beta 和 Java 25 构建。
+
+把不同氧化程度的铜锭摆进合成台，合金铜块就会显示对应的九宫格图案。切制铜块、楼梯、台阶和雕纹铜块也会保留原料的颜色与排列。
+
+[下载模组](https://github.com/CHENKONGowo/MoreCopperBlock/releases/latest) · [更新日志与升级说明](CHANGELOG.md)
 
 Installation information
 =======

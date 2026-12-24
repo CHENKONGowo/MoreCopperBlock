@@ -6,7 +6,7 @@ import com.mojang.logging.LogUtils;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.Identifier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
@@ -31,7 +32,10 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import com.chenkong.morecopperblock.item.ModItems;
+import com.chenkong.morecopperblock.block.AlloyBlock;
+import com.chenkong.morecopperblock.block.AlloyBlockEntity;
 import com.chenkong.morecopperblock.block.AlloyCopperBlockItem;
+import com.chenkong.morecopperblock.block.AlloyName;
 import com.chenkong.morecopperblock.recipe.ModRecipeSerializers;
 
 @Mod(MoreCopperBlock.MODID)
@@ -43,235 +47,66 @@ public class MoreCopperBlock {
 
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
 
+    private static BlockBehaviour.Properties copper(BlockBehaviour.Properties props) {
+        return props.mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 6.0F).requiresCorrectToolForDrops();
+    }
+
     public static final DeferredBlock<Block> ALLOY_COPPER_BLOCK =
-            BLOCKS.registerSimpleBlock("alloy_copper_block",
-                    p -> p.mapColor(MapColor.COLOR_ORANGE)
-                            .strength(3.0F, 6.0F)
-                            .requiresCorrectToolForDrops());
-
-    public static final DeferredBlock<Block> EXPOSED_ALLOY_COPPER_BLOCK =
-            BLOCKS.registerSimpleBlock("exposed_alloy_copper_block",
-                    p -> p.mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)
-                            .strength(3.0F, 6.0F)
-                            .requiresCorrectToolForDrops());
-
-    public static final DeferredBlock<Block> WEATHERED_ALLOY_COPPER_BLOCK =
-            BLOCKS.registerSimpleBlock("weathered_alloy_copper_block",
-                    p -> p.mapColor(MapColor.TERRACOTTA_GREEN)
-                            .strength(3.0F, 6.0F)
-                            .requiresCorrectToolForDrops());
-
-    public static final DeferredBlock<Block> OXIDIZED_ALLOY_COPPER_BLOCK =
-            BLOCKS.registerSimpleBlock("oxidized_alloy_copper_block",
-                    p -> p.mapColor(MapColor.TERRACOTTA_CYAN)
-                            .strength(3.0F, 6.0F)
-                            .requiresCorrectToolForDrops());
-
-    // ---- Cut alloy blocks ----
-
+            BLOCKS.registerBlock("alloy_copper_block", AlloyBlock.Solid::new, MoreCopperBlock::copper);
     public static final DeferredBlock<Block> CUT_ALLOY_COPPER_BLOCK =
-            BLOCKS.registerSimpleBlock("cut_alloy_copper_block",
-                    p -> p.mapColor(MapColor.COLOR_ORANGE)
-                            .strength(3.0F, 6.0F)
-                            .requiresCorrectToolForDrops());
-
-    public static final DeferredBlock<Block> EXPOSED_CUT_ALLOY_COPPER_BLOCK =
-            BLOCKS.registerSimpleBlock("exposed_cut_alloy_copper_block",
-                    p -> p.mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)
-                            .strength(3.0F, 6.0F)
-                            .requiresCorrectToolForDrops());
-
-    public static final DeferredBlock<Block> WEATHERED_CUT_ALLOY_COPPER_BLOCK =
-            BLOCKS.registerSimpleBlock("weathered_cut_alloy_copper_block",
-                    p -> p.mapColor(MapColor.TERRACOTTA_GREEN)
-                            .strength(3.0F, 6.0F)
-                            .requiresCorrectToolForDrops());
-
-    public static final DeferredBlock<Block> OXIDIZED_CUT_ALLOY_COPPER_BLOCK =
-            BLOCKS.registerSimpleBlock("oxidized_cut_alloy_copper_block",
-                    p -> p.mapColor(MapColor.TERRACOTTA_CYAN)
-                            .strength(3.0F, 6.0F)
-                            .requiresCorrectToolForDrops());
-
-    // ---- Cut alloy stairs ----
-
+            BLOCKS.registerBlock("cut_alloy_copper_block", AlloyBlock.Solid::new, MoreCopperBlock::copper);
     public static final DeferredBlock<StairBlock> CUT_ALLOY_COPPER_STAIRS =
-            BLOCKS.register("cut_alloy_copper_stairs", key -> {
-                BlockBehaviour.Properties props = BlockBehaviour.Properties.of()
-                        .mapColor(MapColor.COLOR_ORANGE)
-                        .strength(3.0F, 6.0F)
-                        .requiresCorrectToolForDrops()
-                        .setId(ResourceKey.create(Registries.BLOCK, key));
-                return new StairBlock(CUT_ALLOY_COPPER_BLOCK.get().defaultBlockState(), props);
-            });
-
-    public static final DeferredBlock<StairBlock> EXPOSED_CUT_ALLOY_COPPER_STAIRS =
-            BLOCKS.register("exposed_cut_alloy_copper_stairs", key -> {
-                BlockBehaviour.Properties props = BlockBehaviour.Properties.of()
-                        .mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)
-                        .strength(3.0F, 6.0F)
-                        .requiresCorrectToolForDrops()
-                        .setId(ResourceKey.create(Registries.BLOCK, key));
-                return new StairBlock(EXPOSED_CUT_ALLOY_COPPER_BLOCK.get().defaultBlockState(), props);
-            });
-
-    public static final DeferredBlock<StairBlock> WEATHERED_CUT_ALLOY_COPPER_STAIRS =
-            BLOCKS.register("weathered_cut_alloy_copper_stairs", key -> {
-                BlockBehaviour.Properties props = BlockBehaviour.Properties.of()
-                        .mapColor(MapColor.TERRACOTTA_GREEN)
-                        .strength(3.0F, 6.0F)
-                        .requiresCorrectToolForDrops()
-                        .setId(ResourceKey.create(Registries.BLOCK, key));
-                return new StairBlock(WEATHERED_CUT_ALLOY_COPPER_BLOCK.get().defaultBlockState(), props);
-            });
-
-    public static final DeferredBlock<StairBlock> OXIDIZED_CUT_ALLOY_COPPER_STAIRS =
-            BLOCKS.register("oxidized_cut_alloy_copper_stairs", key -> {
-                BlockBehaviour.Properties props = BlockBehaviour.Properties.of()
-                        .mapColor(MapColor.TERRACOTTA_CYAN)
-                        .strength(3.0F, 6.0F)
-                        .requiresCorrectToolForDrops()
-                        .setId(ResourceKey.create(Registries.BLOCK, key));
-                return new StairBlock(OXIDIZED_CUT_ALLOY_COPPER_BLOCK.get().defaultBlockState(), props);
-            });
-
-    // ---- Cut alloy slabs ----
-
+            BLOCKS.registerBlock("cut_alloy_copper_stairs",
+                    props -> new AlloyBlock.Stairs(CUT_ALLOY_COPPER_BLOCK.get().defaultBlockState(), props), MoreCopperBlock::copper);
     public static final DeferredBlock<SlabBlock> CUT_ALLOY_COPPER_SLAB =
-            BLOCKS.register("cut_alloy_copper_slab", key -> {
-                BlockBehaviour.Properties props = BlockBehaviour.Properties.of()
-                        .mapColor(MapColor.COLOR_ORANGE)
-                        .strength(3.0F, 6.0F)
-                        .requiresCorrectToolForDrops()
-                        .setId(ResourceKey.create(Registries.BLOCK, key));
-                return new SlabBlock(props);
-            });
-
-    public static final DeferredBlock<SlabBlock> EXPOSED_CUT_ALLOY_COPPER_SLAB =
-            BLOCKS.register("exposed_cut_alloy_copper_slab", key -> {
-                BlockBehaviour.Properties props = BlockBehaviour.Properties.of()
-                        .mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)
-                        .strength(3.0F, 6.0F)
-                        .requiresCorrectToolForDrops()
-                        .setId(ResourceKey.create(Registries.BLOCK, key));
-                return new SlabBlock(props);
-            });
-
-    public static final DeferredBlock<SlabBlock> WEATHERED_CUT_ALLOY_COPPER_SLAB =
-            BLOCKS.register("weathered_cut_alloy_copper_slab", key -> {
-                BlockBehaviour.Properties props = BlockBehaviour.Properties.of()
-                        .mapColor(MapColor.TERRACOTTA_GREEN)
-                        .strength(3.0F, 6.0F)
-                        .requiresCorrectToolForDrops()
-                        .setId(ResourceKey.create(Registries.BLOCK, key));
-                return new SlabBlock(props);
-            });
-
-    public static final DeferredBlock<SlabBlock> OXIDIZED_CUT_ALLOY_COPPER_SLAB =
-            BLOCKS.register("oxidized_cut_alloy_copper_slab", key -> {
-                BlockBehaviour.Properties props = BlockBehaviour.Properties.of()
-                        .mapColor(MapColor.TERRACOTTA_CYAN)
-                        .strength(3.0F, 6.0F)
-                        .requiresCorrectToolForDrops()
-                        .setId(ResourceKey.create(Registries.BLOCK, key));
-                return new SlabBlock(props);
-            });
-
-    // ---- Chiseled alloy blocks ----
-
+            BLOCKS.registerBlock("cut_alloy_copper_slab", AlloyBlock.Slab::new, MoreCopperBlock::copper);
     public static final DeferredBlock<Block> CHISELED_ALLOY_COPPER_BLOCK =
-            BLOCKS.registerSimpleBlock("chiseled_alloy_copper_block",
-                    p -> p.mapColor(MapColor.COLOR_ORANGE)
-                            .strength(3.0F, 6.0F)
-                            .requiresCorrectToolForDrops());
+            BLOCKS.registerBlock("chiseled_alloy_copper_block", AlloyBlock.Solid::new, MoreCopperBlock::copper);
 
-    public static final DeferredBlock<Block> EXPOSED_CHISELED_ALLOY_COPPER_BLOCK =
-            BLOCKS.registerSimpleBlock("exposed_chiseled_alloy_copper_block",
-                    p -> p.mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)
-                            .strength(3.0F, 6.0F)
-                            .requiresCorrectToolForDrops());
+    private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
 
-    public static final DeferredBlock<Block> WEATHERED_CHISELED_ALLOY_COPPER_BLOCK =
-            BLOCKS.registerSimpleBlock("weathered_chiseled_alloy_copper_block",
-                    p -> p.mapColor(MapColor.TERRACOTTA_GREEN)
-                            .strength(3.0F, 6.0F)
-                            .requiresCorrectToolForDrops());
-
-    public static final DeferredBlock<Block> OXIDIZED_CHISELED_ALLOY_COPPER_BLOCK =
-            BLOCKS.registerSimpleBlock("oxidized_chiseled_alloy_copper_block",
-                    p -> p.mapColor(MapColor.TERRACOTTA_CYAN)
-                            .strength(3.0F, 6.0F)
-                            .requiresCorrectToolForDrops());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AlloyBlockEntity>> ALLOY_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("alloy_copper", () -> new BlockEntityType<>(AlloyBlockEntity::new,
+                    BLOCKS.getEntries().stream().map(entry -> entry.get())
+                            .filter(AlloyBlock.class::isInstance).toArray(Block[]::new)));
 
     // ---- Items ----
 
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
 
+    private static DeferredItem<BlockItem> registerAlloyItem(DeferredBlock<?> block, AlloyName format) {
+        // Keep pre-1.1 worlds and inventories readable without registering duplicate variants.
+        Identifier id = block.getId();
+        for (String prefix : new String[]{"exposed_", "weathered_", "oxidized_"}) {
+            BLOCKS.addAlias(id.withPrefix(prefix), id);
+            ITEMS.addAlias(id.withPrefix(prefix), id);
+        }
+        return ITEMS.registerItem(id.getPath(),
+                props -> new AlloyCopperBlockItem(block.get(), props, format),
+                props -> props.useBlockDescriptionPrefix());
+    }
+
     public static final DeferredItem<BlockItem> ALLOY_COPPER_BLOCK_ITEM =
-            ITEMS.registerSimpleBlockItem(ALLOY_COPPER_BLOCK);
-
-    public static final DeferredItem<BlockItem> EXPOSED_ALLOY_COPPER_BLOCK_ITEM =
-            ITEMS.registerSimpleBlockItem(EXPOSED_ALLOY_COPPER_BLOCK);
-
-    public static final DeferredItem<BlockItem> WEATHERED_ALLOY_COPPER_BLOCK_ITEM =
-            ITEMS.registerSimpleBlockItem(WEATHERED_ALLOY_COPPER_BLOCK);
-
-    public static final DeferredItem<BlockItem> OXIDIZED_ALLOY_COPPER_BLOCK_ITEM =
-            ITEMS.registerSimpleBlockItem(OXIDIZED_ALLOY_COPPER_BLOCK);
+            registerAlloyItem(ALLOY_COPPER_BLOCK, AlloyName.BLOCK);
 
     public static final DeferredItem<BlockItem> CUT_ALLOY_COPPER_BLOCK_ITEM =
-            ITEMS.registerSimpleBlockItem(CUT_ALLOY_COPPER_BLOCK);
-
-    public static final DeferredItem<BlockItem> EXPOSED_CUT_ALLOY_COPPER_BLOCK_ITEM =
-            ITEMS.registerSimpleBlockItem(EXPOSED_CUT_ALLOY_COPPER_BLOCK);
-
-    public static final DeferredItem<BlockItem> WEATHERED_CUT_ALLOY_COPPER_BLOCK_ITEM =
-            ITEMS.registerSimpleBlockItem(WEATHERED_CUT_ALLOY_COPPER_BLOCK);
-
-    public static final DeferredItem<BlockItem> OXIDIZED_CUT_ALLOY_COPPER_BLOCK_ITEM =
-            ITEMS.registerSimpleBlockItem(OXIDIZED_CUT_ALLOY_COPPER_BLOCK);
+            registerAlloyItem(CUT_ALLOY_COPPER_BLOCK, AlloyName.CUT);
 
     // ---- Cut alloy stairs items ----
 
     public static final DeferredItem<BlockItem> CUT_ALLOY_COPPER_STAIRS_ITEM =
-            ITEMS.registerSimpleBlockItem(CUT_ALLOY_COPPER_STAIRS);
-
-    public static final DeferredItem<BlockItem> EXPOSED_CUT_ALLOY_COPPER_STAIRS_ITEM =
-            ITEMS.registerSimpleBlockItem(EXPOSED_CUT_ALLOY_COPPER_STAIRS);
-
-    public static final DeferredItem<BlockItem> WEATHERED_CUT_ALLOY_COPPER_STAIRS_ITEM =
-            ITEMS.registerSimpleBlockItem(WEATHERED_CUT_ALLOY_COPPER_STAIRS);
-
-    public static final DeferredItem<BlockItem> OXIDIZED_CUT_ALLOY_COPPER_STAIRS_ITEM =
-            ITEMS.registerSimpleBlockItem(OXIDIZED_CUT_ALLOY_COPPER_STAIRS);
+            registerAlloyItem(CUT_ALLOY_COPPER_STAIRS, AlloyName.STAIRS);
 
     // ---- Cut alloy slab items ----
 
     public static final DeferredItem<BlockItem> CUT_ALLOY_COPPER_SLAB_ITEM =
-            ITEMS.registerSimpleBlockItem(CUT_ALLOY_COPPER_SLAB);
-
-    public static final DeferredItem<BlockItem> EXPOSED_CUT_ALLOY_COPPER_SLAB_ITEM =
-            ITEMS.registerSimpleBlockItem(EXPOSED_CUT_ALLOY_COPPER_SLAB);
-
-    public static final DeferredItem<BlockItem> WEATHERED_CUT_ALLOY_COPPER_SLAB_ITEM =
-            ITEMS.registerSimpleBlockItem(WEATHERED_CUT_ALLOY_COPPER_SLAB);
-
-    public static final DeferredItem<BlockItem> OXIDIZED_CUT_ALLOY_COPPER_SLAB_ITEM =
-            ITEMS.registerSimpleBlockItem(OXIDIZED_CUT_ALLOY_COPPER_SLAB);
+            registerAlloyItem(CUT_ALLOY_COPPER_SLAB, AlloyName.SLAB);
 
     // ---- Chiseled alloy block items ----
 
     public static final DeferredItem<BlockItem> CHISELED_ALLOY_COPPER_BLOCK_ITEM =
-            ITEMS.registerSimpleBlockItem(CHISELED_ALLOY_COPPER_BLOCK);
-
-    public static final DeferredItem<BlockItem> EXPOSED_CHISELED_ALLOY_COPPER_BLOCK_ITEM =
-            ITEMS.registerSimpleBlockItem(EXPOSED_CHISELED_ALLOY_COPPER_BLOCK);
-
-    public static final DeferredItem<BlockItem> WEATHERED_CHISELED_ALLOY_COPPER_BLOCK_ITEM =
-            ITEMS.registerSimpleBlockItem(WEATHERED_CHISELED_ALLOY_COPPER_BLOCK);
-
-    public static final DeferredItem<BlockItem> OXIDIZED_CHISELED_ALLOY_COPPER_BLOCK_ITEM =
-            ITEMS.registerSimpleBlockItem(OXIDIZED_CHISELED_ALLOY_COPPER_BLOCK);
+            registerAlloyItem(CHISELED_ALLOY_COPPER_BLOCK, AlloyName.CHISELED);
 
     // ---- Creative Tab ----
 
@@ -292,25 +127,10 @@ public class MoreCopperBlock {
                         output.accept(ModItems.WAXED_WEATHERED_COPPER_INGOT.get());
                         output.accept(ModItems.WAXED_OXIDIZED_COPPER_INGOT.get());
                         output.accept(ALLOY_COPPER_BLOCK_ITEM.get());
-                        output.accept(EXPOSED_ALLOY_COPPER_BLOCK_ITEM.get());
-                        output.accept(WEATHERED_ALLOY_COPPER_BLOCK_ITEM.get());
-                        output.accept(OXIDIZED_ALLOY_COPPER_BLOCK_ITEM.get());
                         output.accept(CUT_ALLOY_COPPER_BLOCK_ITEM.get());
-                        output.accept(EXPOSED_CUT_ALLOY_COPPER_BLOCK_ITEM.get());
-                        output.accept(WEATHERED_CUT_ALLOY_COPPER_BLOCK_ITEM.get());
-                        output.accept(OXIDIZED_CUT_ALLOY_COPPER_BLOCK_ITEM.get());
                         output.accept(CUT_ALLOY_COPPER_STAIRS_ITEM.get());
-                        output.accept(EXPOSED_CUT_ALLOY_COPPER_STAIRS_ITEM.get());
-                        output.accept(WEATHERED_CUT_ALLOY_COPPER_STAIRS_ITEM.get());
-                        output.accept(OXIDIZED_CUT_ALLOY_COPPER_STAIRS_ITEM.get());
                         output.accept(CUT_ALLOY_COPPER_SLAB_ITEM.get());
-                        output.accept(EXPOSED_CUT_ALLOY_COPPER_SLAB_ITEM.get());
-                        output.accept(WEATHERED_CUT_ALLOY_COPPER_SLAB_ITEM.get());
-                        output.accept(OXIDIZED_CUT_ALLOY_COPPER_SLAB_ITEM.get());
                         output.accept(CHISELED_ALLOY_COPPER_BLOCK_ITEM.get());
-                        output.accept(EXPOSED_CHISELED_ALLOY_COPPER_BLOCK_ITEM.get());
-                        output.accept(WEATHERED_CHISELED_ALLOY_COPPER_BLOCK_ITEM.get());
-                        output.accept(OXIDIZED_CHISELED_ALLOY_COPPER_BLOCK_ITEM.get());
                     }).build());
 
     // ---- Init ----
@@ -319,6 +139,7 @@ public class MoreCopperBlock {
         modEventBus.addListener(this::commonSetup);
 
         BLOCKS.register(modEventBus);
+        BLOCK_ENTITIES.register(modEventBus);
         ITEMS.register(modEventBus);
         AlloyCopperBlockItem.DATA_COMPONENTS.register(modEventBus);
         ModItems.register(ITEMS);
@@ -326,7 +147,8 @@ public class MoreCopperBlock {
         CREATIVE_MODE_TABS.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
-        modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+        // Keep the existing config file when upgrading from 26.2.
+        modContainer.registerConfig(ModConfig.Type.LOCAL, Config.SPEC, MODID + "-common.toml");
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

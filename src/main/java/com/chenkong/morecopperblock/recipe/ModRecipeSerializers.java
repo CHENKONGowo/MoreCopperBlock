@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.StonecutterRecipe;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.core.registries.Registries;
@@ -57,27 +58,13 @@ public class ModRecipeSerializers {
             CUT_ALLOY_SLAB_RECIPE = RECIPE_SERIALIZERS.register("crafting_cut_alloy_slab",
                     () -> new RecipeSerializer<>(CUT_SLAB_CODEC, CUT_SLAB_STREAM_CODEC));
 
-    // ---- Stonecutter: Cut Alloy Block → 2 Stairs ----
-
-    private static final MapCodec<CutAlloyStonecutterRecipe> STONECUT_STAIRS_CODEC =
-            MapCodec.unit(new CutAlloyStonecutterRecipe(true));
-    private static final StreamCodec<RegistryFriendlyByteBuf, CutAlloyStonecutterRecipe> STONECUT_STAIRS_STREAM_CODEC =
-            StreamCodec.unit(new CutAlloyStonecutterRecipe(true));
-
-    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CutAlloyStonecutterRecipe>>
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<StonecutterRecipe>>
             CUT_ALLOY_STAIRS_STONECUTTING = RECIPE_SERIALIZERS.register("stonecutting_cut_alloy_stairs",
-                    () -> new RecipeSerializer<>(STONECUT_STAIRS_CODEC, STONECUT_STAIRS_STREAM_CODEC));
+                    () -> CutAlloyStonecutterRecipe.serializer(true));
 
-    // ---- Stonecutter: Cut Alloy Block → 2 Slabs ----
-
-    private static final MapCodec<CutAlloyStonecutterRecipe> STONECUT_SLAB_CODEC =
-            MapCodec.unit(new CutAlloyStonecutterRecipe(false));
-    private static final StreamCodec<RegistryFriendlyByteBuf, CutAlloyStonecutterRecipe> STONECUT_SLAB_STREAM_CODEC =
-            StreamCodec.unit(new CutAlloyStonecutterRecipe(false));
-
-    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CutAlloyStonecutterRecipe>>
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<StonecutterRecipe>>
             CUT_ALLOY_SLAB_STONECUTTING = RECIPE_SERIALIZERS.register("stonecutting_cut_alloy_slab",
-                    () -> new RecipeSerializer<>(STONECUT_SLAB_CODEC, STONECUT_SLAB_STREAM_CODEC));
+                    () -> CutAlloyStonecutterRecipe.serializer(false));
 
     // ---- Chiseled Alloy Copper Block (1×2, 2 slabs → 1 chiseled) ----
 

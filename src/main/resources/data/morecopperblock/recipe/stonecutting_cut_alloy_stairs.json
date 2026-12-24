@@ -1,3 +1,8 @@
 {
-  "type": "morecopperblock:stonecutting_cut_alloy_stairs"
+  "type": "morecopperblock:stonecutting_cut_alloy_stairs",
+  "ingredient": "morecopperblock:cut_alloy_copper_block",
+  "result": {
+    "id": "morecopperblock:cut_alloy_copper_stairs",
+    "count": 2
+  }
 }

@@ -1,0 +1,44 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "morecopperblock:cut_alloy_copper_slab",
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "source": "block_entity",
+            "include": [
+              "morecopperblock:slab_alloy_composition",
+              "minecraft:custom_name"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:dynamic",
+          "name": "morecopperblock:first_slab",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "morecopperblock:cut_alloy_copper_slab",
+            "state": {
+              "type": "double"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

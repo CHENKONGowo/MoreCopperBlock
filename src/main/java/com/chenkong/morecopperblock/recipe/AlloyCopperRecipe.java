@@ -1,10 +1,9 @@
 package com.chenkong.morecopperblock.recipe;
 
 import com.chenkong.morecopperblock.MoreCopperBlock;
+import com.chenkong.morecopperblock.block.AlloyComposition;
 import com.chenkong.morecopperblock.block.AlloyCopperBlockItem;
 import com.chenkong.morecopperblock.item.ModItems;
-import java.util.ArrayList;
-import java.util.List;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -54,17 +53,18 @@ public class AlloyCopperRecipe extends CustomRecipe {
 
     @Override
     public ItemStack assemble(CraftingInput input) {
-        int[] types = new int[9];
+        var builder = new AlloyComposition.Builder(9);
         int firstType = -1;
         boolean allSame = true;
 
         for (int i = 0; i < 9; i++) {
             int row = i / 3;
             int col = i % 3;
-            types[i] = getIngotTypeId(input.getItem(col, row));
+            int type = getIngotTypeId(input.getItem(col, row));
+            builder.add(type);
             if (i == 0) {
-                firstType = types[i];
-            } else if (types[i] != firstType) {
+                firstType = type;
+            } else if (type != firstType) {
                 allSame = false;
             }
         }
@@ -74,28 +74,8 @@ public class AlloyCopperRecipe extends CustomRecipe {
             return new ItemStack(getVanillaCopperBlock(firstType));
         }
 
-        // Mixed types → calculate average oxidation (mod 4 to unwax)
-        // and output the matching alloy copper block variant.
-        double sum = 0;
-        for (int t : types) {
-            sum += t % 4; // 0=copper, 1=exposed, 2=weathered, 3=oxidized
-        }
-        double avg = sum / 9.0;
-
-        Block output;
-        if (avg < 0.5) {
-            output = MoreCopperBlock.ALLOY_COPPER_BLOCK.get();
-        } else if (avg < 1.5) {
-            output = MoreCopperBlock.EXPOSED_ALLOY_COPPER_BLOCK.get();
-        } else if (avg < 2.5) {
-            output = MoreCopperBlock.WEATHERED_ALLOY_COPPER_BLOCK.get();
-        } else {
-            output = MoreCopperBlock.OXIDIZED_ALLOY_COPPER_BLOCK.get();
-        }
-
-        ItemStack result = new ItemStack(output);
-        List<Integer> composition = new ArrayList<>(9);
-        for (int t : types) composition.add(t);
+        AlloyComposition composition = builder.build();
+        ItemStack result = new ItemStack(MoreCopperBlock.ALLOY_COPPER_BLOCK.get(), 1);
         result.set(AlloyCopperBlockItem.COMPOSITION.get(), composition);
         return result;
     }

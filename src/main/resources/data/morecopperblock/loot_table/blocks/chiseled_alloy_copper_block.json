@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "morecopperblock:chiseled_alloy_copper_block",
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "source": "block_entity",
+            "include": [
+              "morecopperblock:chiseled_alloy_composition",
+              "minecraft:custom_name"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "morecopperblock:block/weathered_cut_alloy_copper",
-    "side": "morecopperblock:block/weathered_cut_alloy_copper",
-    "top": "morecopperblock:block/weathered_cut_alloy_copper"
-  }
-}
